@@ -47,8 +47,8 @@
 
 ### 9. CI Docker Build: esbuild cannot resolve `phoenix-colocated/code_vault`
 - **Error**: `Could not resolve "phoenix-colocated/code_vault"` during `mix assets.deploy`
-- **Cause**: Dockerfile ran `mix assets.deploy` before `mix compile`. Phoenix 1.8.5 colocated hooks are generated during compilation, so esbuild can't find them if compile hasn't run yet.
-- **Fix**: Reordered Dockerfile from `mix assets.deploy && mix compile && mix release` to `mix compile && mix assets.deploy && mix release`
+- **Cause**: Phoenix 1.8.5 scaffold generates `import {hooks as colocatedHooks} from "phoenix-colocated/code_vault"` in `app.js`. This import requires LiveViews with colocated `.hooks.js` files to generate the module. Since no LiveViews use colocated hooks, the module is never generated and esbuild fails.
+- **Fix**: (1) Removed unused `phoenix-colocated/code_vault` import from `app.js` and empty hooks spread. (2) Also reordered Dockerfile to `mix compile && mix assets.deploy && mix release` (correct order regardless).
 
 ---
 
