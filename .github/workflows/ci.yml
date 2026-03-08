@@ -64,8 +64,17 @@ jobs:
           restore-keys: ${{ runner.os }}-mix-
       - run: mix deps.get
       - run: mix ecto.create
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
       - run: mix ecto.migrate
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
       - run: mix test
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
 
   docker:
     name: Docker Build

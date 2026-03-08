@@ -17,7 +17,7 @@ COPY lib lib
 COPY priv priv
 COPY assets assets
 
-RUN mix assets.deploy && mix compile && mix release
+RUN mix compile && mix assets.deploy && mix release
 
 # Runtime stage
 FROM alpine:3.20

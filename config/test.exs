@@ -6,9 +6,9 @@ import Config
 # to provide built-in test partitioning in CI environment.
 # Run `mix help test` for more information.
 config :code_vault, CodeVault.Repo,
-  username: "malbinjose",
-  password: "",
-  hostname: "localhost",
+  username: System.get_env("POSTGRES_USER", "malbinjose"),
+  password: System.get_env("POSTGRES_PASSWORD", ""),
+  hostname: System.get_env("POSTGRES_HOST", "localhost"),
   database: "code_vault_test#{System.get_env("MIX_TEST_PARTITION")}",
   pool: Ecto.Adapters.SQL.Sandbox,
   pool_size: System.schedulers_online() * 2

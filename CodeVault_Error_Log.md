@@ -40,6 +40,16 @@
 - **Cause**: Local PostgreSQL uses macOS username as default role
 - **Fix**: Updated `config/dev.exs` and `config/test.exs` to use `malbinjose` with empty password
 
+### 8. CI Tests: PostgreSQL authentication failed
+- **Error**: `FATAL 28P01 (invalid_password) password authentication failed for user "malbinjose"`
+- **Cause**: `config/test.exs` had hardcoded local credentials (`malbinjose`/empty), but CI PostgreSQL service uses `postgres/postgres`
+- **Fix**: Changed `test.exs` to read `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` from env vars with local fallback defaults. CI workflow passes `postgres/postgres` via `env:` on test steps.
+
+### 9. CI Docker Build: esbuild cannot resolve `phoenix-colocated/code_vault`
+- **Error**: `Could not resolve "phoenix-colocated/code_vault"` during `mix assets.deploy`
+- **Cause**: Dockerfile ran `mix assets.deploy` before `mix compile`. Phoenix 1.8.5 colocated hooks are generated during compilation, so esbuild can't find them if compile hasn't run yet.
+- **Fix**: Reordered Dockerfile from `mix assets.deploy && mix compile && mix release` to `mix compile && mix assets.deploy && mix release`
+
 ---
 
 ## Pre-Commit Security Audit
